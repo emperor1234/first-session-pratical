@@ -5,33 +5,37 @@ import Content from './component/Content'
 
 
 export default function App() {
-  const course ='Half stack application'
-  const part1 = 'Fundamental of React'
-  const exercise1 = 10
-  const part2 = 'Using props to pass data'
-  const exercise2 = 7
-  const part3 = 'state of a component'
-  const exercise3 = 14
+  const course ={
+    name: 'Half stack application',
+    parts: [
+      {
+      name: 'Fundamentals of react',
+      exercises: 10
+      },
+      {
+      name: 'Using props to pass data',
+      exercises: 7
+      },
+      {
+      name: 'State of a component',
+      exercises: 14
+     }
+    ]
+  }
+
+  console.log(course.parts)
+
 
   return (
     <div>
       <h1>
-        <Header Header= {course} />
+        <Header Header= {course.name} />
       </h1>
       <div>
-        <Content
-        title1= {part1}
-        Score1 = {exercise1}
-        title2 = {part2}
-        Score2 = {exercise2}
-        title3 = {part3}
-        Score3 = {exercise3}
-
-        
-        />
+        <Content parts = {course.parts}/>
       </div>
       <div>
-        <Total Total={ `Number of exercise ${exercise1 + exercise2 + exercise3} `} />
+        <Total parts={course.parts} />
       </div>
 
     </div>
