@@ -2,7 +2,8 @@ import React from 'react'
 import Header from './component/Header'
 import Total from './component/Total'
 import Content from './component/Content'
-
+import Apps from './component/examples'
+import Refresh from './component/counter'
 
 export default function App() {
   const course ={
@@ -22,7 +23,7 @@ export default function App() {
      }
     ]
   }
-
+let counter = 1
   console.log(course.parts)
 
 
@@ -36,6 +37,14 @@ export default function App() {
       </div>
       <div>
         <Total parts={course.parts} />
+      </div>
+
+      <div>
+        <Apps />
+      </div>
+
+      <div>
+        <Refresh />
       </div>
 
     </div>
